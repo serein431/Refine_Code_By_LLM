@@ -1,0 +1,64 @@
+ipdb> print(item['func_def'])
+float oscili(float amp, float si, double *farray, int len, float *phs)
+{
+ register int i = *phs;
+ register int k = (i + 1) % len;
+ float frac = *phs - i;
+ *phs += si;
+ while(*phs >= len)
+  *phs -= len;
+ return((*(farray+i) + (*(farray+k) - *(farray+i)) *
+        frac) * amp);
+}
+ipdb> print(item['hexrays'])
+float __fastcall oscili(__int64 a1, int a2, float *a3, float a4, float a5)
+{
+  int v5; // ecx
+  float v6; // xmm4_4
+  float v7; // xmm1_4
+  float v8; // xmm2_4
+
+  v5 = (int)*a3;
+  v6 = *a3 - (float)v5;
+  v7 = a5 + *a3;
+  *a3 = v7;
+  v8 = (float)a2;
+  if ( v7 >= (float)a2 )
+  {
+    do
+      v7 = v7 - v8;
+    while ( v7 >= v8 );
+    *a3 = v7;
+  }
+  return ((*(double *)(a1 + 8LL * ((v5 + 1) % a2)) - *(double *)(a1 + 8LL * v5)) * v6 + *(double *)(a1 + 8LL * v5)) * a4;
+}
+
+ipdb> print(item['ghidra'])
+ulong oscili(undefined8 param_1,float param_2,undefined8 param_3,int param_4,float *param_5)
+
+{
+  float fVar1;
+  float fVar2;
+  
+  fVar1 = *param_5;
+  param_2 = param_2 + fVar1;
+  *param_5 = param_2;
+  fVar2 = (float)param_4;
+  if (fVar2 <= param_2) {
+    do {
+      param_2 = param_2 - fVar2;
+    } while (fVar2 <= param_2);
+    *param_5 = param_2;
+  }
+  return (long)((int)fVar1 + 1) / (long)param_4 & 0xffffffff;
+}
+ipdb> print(item['llm4decompile'])
+oscili(float *assist, int bufsize, float *fp, float rate, float *phase)
+{
+    int sam;
+    sam = (int)(*phase) + 1;
+    *phase += rate;
+    while (*phase >= bufsize)
+        *phase -= bufsize;
+    return(sam / bufsize);
+}
